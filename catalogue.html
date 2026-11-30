@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue — PharmaVerte</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand">Pharma<span class="leaf">Verte</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html" class="active">Catalogue</a>
+      <a href="catalogue.html?filtre=infections">Ordonnances</a>
+      <a href="index.html#conseils">Conseils</a>
+    </nav>
+    <div class="header-actions">
+      <a href="panier.html" class="cart-link">
+        🛒 Panier
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <h2>Catalogue</h2>
+        <p>Filtrez par catégorie ou recherchez un produit précis.</p>
+      </div>
+      <form class="search-box" style="max-width:340px" action="catalogue.html" method="get">
+        <input type="text" name="recherche" id="input-recherche" placeholder="Rechercher un produit…">
+        <button type="submit">🔎</button>
+      </form>
+    </div>
+
+    <div class="catalogue">
+      <aside class="filters">
+        <h3>Catégories</h3>
+        <ul id="liste-filtres"></ul>
+      </aside>
+
+      <div>
+        <p class="catalogue-count" id="compteur-resultats"></p>
+        <div class="product-grid" id="grille-produits"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 PharmaVerte — Tous droits réservés</span>
+      <span>Site de démonstration à des fins pédagogiques</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  let filtreActif = params.get("filtre") || "tous";
+  const rechercheInitiale = params.get("recherche") || "";
+  document.getElementById("input-recherche").value = rechercheInitiale;
+
+  const listeFiltres = document.getElementById("liste-filtres");
+  const grille = document.getElementById("grille-produits");
+  const compteur = document.getElementById("compteur-resultats");
+
+  function construireFiltres() {
+    const items = [{ id: "tous", nom: "Tous les produits", icone: "🗂️" }, ...CATEGORIES];
+    listeFiltres.innerHTML = items.map(cat => `
+      <li>
+        <button data-filtre="${cat.id}" class="${cat.id === filtreActif ? 'active' : ''}">
+          <span>${cat.icone}</span> ${cat.nom}
+        </button>
+      </li>
+    `).join("");
+  }
+
+  function produitsFiltres() {
+    const recherche = document.getElementById("input-recherche").value.trim().toLowerCase();
+    return PRODUCTS.filter(p => {
+      const matchCategorie = filtreActif === "tous" || p.categorie === filtreActif;
+      const matchRecherche = !recherche ||
+        p.nom.toLowerCase().includes(recherche) ||
+        p.description.toLowerCase().includes(recherche);
+      return matchCategorie && matchRecherche;
+    });
+  }
+
+  function afficherProduits() {
+    const produits = produitsFiltres();
+    compteur.textContent = `${produits.length} produit${produits.length > 1 ? "s" : ""} trouvé${produits.length > 1 ? "s" : ""}`;
+
+    if (produits.length === 0) {
+      grille.innerHTML = `<p style="color:var(--ink-soft)">Aucun produit ne correspond à votre recherche.</p>`;
+      return;
+    }
+
+    grille.innerHTML = produits.map(p => `
+      <div class="product-card">
+        <div class="product-card__icon">${p.icone}</div>
+        ${p.ordonnance ? '<span class="product-card__rx">Sur ordonnance</span>' : ''}
+        <h3>${p.nom}</h3>
+        <p class="product-card__desc">${p.description}</p>
+        <div class="product-card__footer">
+          <span class="price">${formaterPrix(p.prix)}</span>
+          <button class="btn btn--primary" data-add="${p.id}">Ajouter</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  listeFiltres.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filtre]");
+    if (!btn) return;
+    filtreActif = btn.dataset.filtre;
+    construireFiltres();
+    afficherProduits();
+  });
+
+  grille.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-add]");
+    if (btn) ajouterAuPanier(btn.dataset.add);
+  });
+
+  document.getElementById("input-recherche").addEventListener("input", afficherProduits);
+
+  construireFiltres();
+  afficherProduits();
+</script>
+</body>
+</html>

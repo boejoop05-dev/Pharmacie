@@ -1,0 +1,11 @@
+# Configuration de déploiement Netlify pour le frontend PharmaVerte
+# Ce fichier doit rester à la racine du dossier "pharmacie" (celui qui contient index.html)
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

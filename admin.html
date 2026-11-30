@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration — PharmaVerte</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Écran de connexion -->
+<div id="vue-login" class="login-wrap">
+  <div class="login-card">
+    <a class="brand">Pharma<span class="leaf">Verte</span></a>
+    <p style="color:var(--ink-soft); margin-bottom:24px">Espace administrateur</p>
+    <form id="form-login">
+      <label for="login-email">Email</label>
+      <input type="text" id="login-email" required>
+      <label for="login-password">Mot de passe</label>
+      <input type="password" id="login-password" required>
+      <p class="error-text" id="login-erreur"></p>
+      <button type="submit" class="btn btn--primary btn--full">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- Tableau de bord -->
+<div id="vue-dashboard" class="admin-shell" style="display:none">
+  <div class="admin-topbar">
+    <a class="brand">Pharma<span class="leaf">Verte</span> · Admin</a>
+    <button id="btn-deconnexion">Se déconnecter</button>
+  </div>
+
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div class="tabs">
+      <button data-tab="produits" class="active">Produits</button>
+      <button data-tab="commandes">Commandes</button>
+    </div>
+
+    <!-- Onglet Produits -->
+    <div id="panel-produits" class="admin-panel active">
+      <div class="panel-head">
+        <p style="color:var(--ink-soft); margin:0" id="compteur-produits"></p>
+        <button class="btn btn--primary" id="btn-nouveau-produit">+ Nouveau produit</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Catégorie</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th>Ordonnance</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="corps-table-produits"></tbody>
+      </table>
+    </div>
+
+    <!-- Onglet Commandes -->
+    <div id="panel-commandes" class="admin-panel">
+      <div class="panel-head">
+        <p style="color:var(--ink-soft); margin:0" id="compteur-commandes"></p>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Mode</th>
+            <th>Total</th>
+            <th>Statut</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="corps-table-commandes"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal produit (création / édition) -->
+<div class="modal-backdrop" id="modal-produit">
+  <div class="modal">
+    <h3 id="titre-modal-produit">Nouveau produit</h3>
+    <form id="form-produit">
+      <input type="hidden" id="produit-id-original">
+
+      <label for="produit-id">Identifiant (unique, ex : p013)</label>
+      <input type="text" id="produit-id" required>
+
+      <label for="produit-nom">Nom</label>
+      <input type="text" id="produit-nom" required>
+
+      <label for="produit-categorie">Catégorie</label>
+      <select id="produit-categorie"></select>
+
+      <label for="produit-prix">Prix (FCFA)</label>
+      <input type="text" id="produit-prix" required>
+
+      <label for="produit-stock">Stock</label>
+      <input type="text" id="produit-stock" required>
+
+      <label for="produit-icone">Icône (emoji)</label>
+      <input type="text" id="produit-icone" value="💊">
+
+      <label for="produit-description">Description</label>
+      <textarea id="produit-description" rows="3"></textarea>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="produit-ordonnance">
+        <label for="produit-ordonnance" style="margin:0">Vente sur ordonnance uniquement</label>
+      </div>
+
+      <p class="error-text" id="produit-erreur"></p>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn--secondary" id="btn-annuler-produit">Annuler</button>
+        <button type="submit" class="btn btn--primary">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

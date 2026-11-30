@@ -1,0 +1,33 @@
+# Fichier Blueprint Render — https://render.com/docs/blueprint-spec
+# Permet de déployer le backend en un clic via "New > Blueprint" sur Render,
+# à condition que ce dossier soit poussé sur un repo GitHub/GitLab connecté à Render.
+
+services:
+  - type: web
+    name: pharmaverte-api
+    runtime: node
+    plan: starter          # Le plan "Free" ne permet PAS le disque persistant ci-dessous (voir DEPLOIEMENT.md)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: WAVE_API_KEY
+        sync: false
+      - key: WAVE_SUCCESS_URL
+        sync: false
+      - key: WAVE_ERROR_URL
+        sync: false
+    disk:
+      name: pharmaverte-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

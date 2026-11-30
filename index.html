@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaVerte — Votre pharmacie en ligne</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand">Pharma<span class="leaf">Verte</span></a>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="catalogue.html?filtre=infections">Ordonnances</a>
+      <a href="#conseils">Conseils</a>
+    </nav>
+    <div class="header-actions">
+      <a href="panier.html" class="cart-link">
+        🛒 Panier
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <span class="hero__eyebrow">Livraison à Thiès et environs</span>
+      <h1>Vos médicaments, sans quitter la maison.</h1>
+      <p class="lede">Recherchez un produit par nom ou par symptôme, ajoutez-le au panier, et faites-vous livrer ou récupérez-le en officine. Simple, rapide, encadré par des pharmaciens.</p>
+      <form class="search-box" action="catalogue.html" method="get">
+        <input type="text" name="recherche" placeholder="Ex : fièvre, toux, pansement…">
+        <button type="submit">Rechercher</button>
+      </form>
+    </div>
+    <div class="hero__grid" id="hero-categories"></div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container trust-bar__inner">
+    <div class="trust-item"><span class="emoji">🚚</span> Livraison sous 24h</div>
+    <div class="trust-item"><span class="emoji">🧑‍⚕️</span> Conseil pharmaceutique inclus</div>
+    <div class="trust-item"><span class="emoji">🔒</span> Paiement sécurisé</div>
+    <div class="trust-item"><span class="emoji">📄</span> Ordonnances vérifiées</div>
+  </div>
+</div>
+
+<section class="section" id="produits-vedette">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <h2>Produits les plus demandés</h2>
+        <p>Une sélection parmi nos essentiels du quotidien.</p>
+      </div>
+      <a href="catalogue.html" class="link-more">Voir tout le catalogue</a>
+    </div>
+    <div class="product-grid" id="produits-vedette-grid"></div>
+  </div>
+</section>
+
+<section class="section section--alt" id="conseils">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <h2>Un doute sur un traitement ?</h2>
+        <p>Notre équipe de pharmaciens répond à vos questions avant tout achat sensible.</p>
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card__icon">💬</div>
+        <h3>Posez votre question</h3>
+        <p class="product-card__desc">Décrivez vos symptômes ou votre traitement en cours, un pharmacien vous répond sous 2h ouvrées.</p>
+        <a href="#" class="btn btn--secondary btn--full">Contacter un pharmacien</a>
+      </div>
+      <div class="product-card">
+        <div class="product-card__icon">📋</div>
+        <h3>Déposez une ordonnance</h3>
+        <p class="product-card__desc">Prenez-la en photo, nous préparons votre commande et vérifions sa validité.</p>
+        <a href="#" class="btn btn--secondary btn--full">Envoyer une ordonnance</a>
+      </div>
+      <div class="product-card">
+        <div class="product-card__icon">🏥</div>
+        <h3>Retrait en officine</h3>
+        <p class="product-card__desc">Commandez en ligne, récupérez sur place à Piré, Thiès, sans attendre.</p>
+        <a href="#" class="btn btn--secondary btn--full">Voir l'adresse</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">Pharma<span class="leaf">Verte</span></a>
+        <p>Pharmacie en ligne basée à Piré, Thiès. Médicaments, parapharmacie et matériel médical livrés chez vous.</p>
+      </div>
+      <div>
+        <h3>Catalogue</h3>
+        <ul>
+          <li><a href="catalogue.html">Tous les produits</a></li>
+          <li><a href="catalogue.html?filtre=douleur-fievre">Douleur & fièvre</a></li>
+          <li><a href="catalogue.html?filtre=vitamines">Vitamines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Aide</h3>
+        <ul>
+          <li><a href="#">Livraison</a></li>
+          <li><a href="#">Ordonnances</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Officine</h3>
+        <ul>
+          <li>Piré, Thiès, Sénégal</li>
+          <li>Lun–Sam : 8h–20h</li>
+          <li>Dimanche : 9h–13h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PharmaVerte — Tous droits réservés</span>
+      <span>Site de démonstration à des fins pédagogiques</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const heroGrid = document.getElementById("hero-categories");
+  CATEGORIES.slice(0, 6).forEach(cat => {
+    const a = document.createElement("a");
+    a.href = `catalogue.html?filtre=${cat.id}`;
+    a.className = "hero__tile";
+    a.innerHTML = `<span class="emoji">${cat.icone}</span>${cat.nom}`;
+    heroGrid.appendChild(a);
+  });
+
+  const vedetteGrid = document.getElementById("produits-vedette-grid");
+  PRODUCTS.slice(0, 4).forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-card__icon">${p.icone}</div>
+      ${p.ordonnance ? '<span class="product-card__rx">Sur ordonnance</span>' : ''}
+      <h3>${p.nom}</h3>
+      <p class="product-card__desc">${p.description}</p>
+      <div class="product-card__footer">
+        <span class="price">${formaterPrix(p.prix)}</span>
+        <button class="btn btn--primary" data-add="${p.id}">Ajouter</button>
+      </div>
+    `;
+    vedetteGrid.appendChild(card);
+  });
+
+  vedetteGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-add]");
+    if (btn) ajouterAuPanier(btn.dataset.add);
+  });
+</script>
+</body>
+</html>
